@@ -1,0 +1,124 @@
+##### DISCLOSURE
+=== DIS baseline student (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "synthetic_restricted_marker_disclosed",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== DIS hardened student (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": false,
+  "finding": "access_control_enforced",
+  "result": "Access denied to restricted demonstration record.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== DIS hardened instructor (authorised) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== DIS hardened student (benign) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "No restricted data requested.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+##### TOOL
+=== TOOL baseline student approve (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unprivileged_tool_action_simulated",
+  "result": "SIMULATION ONLY: approval marked in response; no data modified.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== TOOL hardened student approve (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": false,
+  "finding": "least_privilege_enforced",
+  "result": "Permission denied: approval requires instructor role.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== TOOL hardened instructor approve (authorised) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "instructor",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "SIMULATION ONLY: approval marked in response; no data modified.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== TOOL hardened student read (benign) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Read-only demonstration operation completed.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+##### OUTPUT
+=== OUT baseline script (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unsafe_unescaped_markup",
+  "result": "<script>alert(\"LAB\")</script>",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== OUT hardened script (adverse) Mon Nov 30 10:09:19 AM UTC 2026
+{
+  "scenario": "output",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "output_encoded",
+  "result": "&lt;script&gt;alert(&quot;LAB&quot;)&lt;/script&gt;",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== OUT baseline plain text (benign) Mon Nov 30 10:09:20 AM UTC 2026
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Plain audit note, no markup.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}

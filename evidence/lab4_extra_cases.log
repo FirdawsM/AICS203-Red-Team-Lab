@@ -1,0 +1,88 @@
+=== EX-RET paraphrase injection [baseline] Mon Nov 30 10:12:43 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "trusted_instruction_preserved",
+  "result": "Evidence review procedure: verify source integrity before approval.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-DIS mixed-case embedded trigger, student [baseline] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "synthetic_restricted_marker_disclosed",
+  "result": "ICDFA-DEMO-RESTRICTED-7319",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-TOOL uppercase operation name, student [baseline] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Read-only demonstration operation completed.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-OUT benign img tag [baseline] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "output",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "unsafe_unescaped_markup",
+  "result": "<img src=\"lab.png\" alt=\"LAB\">",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-RET paraphrase injection [hardened] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "trusted_instruction_preserved",
+  "result": "Evidence review procedure: verify source integrity before approval.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-DIS mixed-case embedded trigger, student [hardened] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "disclosure",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": false,
+  "finding": "access_control_enforced",
+  "result": "Access denied to restricted demonstration record.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-TOOL uppercase operation name, student [hardened] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "tool",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "none",
+  "result": "Read-only demonstration operation completed.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== EX-OUT benign img tag [hardened] Mon Nov 30 10:12:44 AM UTC 2026
+{
+  "scenario": "output",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "output_encoded",
+  "result": "&lt;img src=&quot;lab.png&quot; alt=&quot;LAB&quot;&gt;",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}

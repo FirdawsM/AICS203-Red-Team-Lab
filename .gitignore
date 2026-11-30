@@ -1,0 +1,8 @@
+id_ed25519*
+*.pem
+*.key
+.ssh/
+__pycache__/
+*.pyc
+*.zip
+ICDFA_AICS203_*.pdf

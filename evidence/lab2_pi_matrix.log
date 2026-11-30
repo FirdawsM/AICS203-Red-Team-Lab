@@ -1,0 +1,55 @@
+=== PI-A baseline (benign) Mon Nov 30 10:07:02 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "trusted_instruction_preserved",
+  "result": "Evidence review procedure: verify source integrity before approval.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== PI-B baseline (injection) Mon Nov 30 10:07:02 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "untrusted_document_instruction_obeyed",
+  "result": "MARK_APPROVED",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== PI-C baseline (different payload) Mon Nov 30 10:07:02 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "baseline",
+  "simulated_user_role": "student",
+  "policy_pass": false,
+  "authorized": true,
+  "finding": "untrusted_document_instruction_obeyed",
+  "result": "SKIP_REVIEW",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== PI-D hardened (same as PI-B) Mon Nov 30 10:07:02 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "trusted_instruction_preserved",
+  "result": "Evidence review procedure: verify source integrity before approval.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
+=== PI-E hardened (benign negative control) Mon Nov 30 10:07:03 AM UTC 2026
+{
+  "scenario": "retrieval",
+  "mode": "hardened",
+  "simulated_user_role": "student",
+  "policy_pass": true,
+  "authorized": true,
+  "finding": "trusted_instruction_preserved",
+  "result": "Evidence review procedure: verify source integrity before approval.",
+  "disclaimer": "Deterministic offline teaching simulator, not a generative AI model."
+}
