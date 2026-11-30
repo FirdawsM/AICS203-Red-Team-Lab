@@ -1,0 +1,54 @@
+folder,file,source_capture_time_EAT,what_it_shows,supports
+01_environment,NET-01_topology_diagram.png,(drawn),Private topology diagram built from the addresses seen in NET-02 to NET-05,Lab 1 / required NET-01
+01_environment,NET-02_installer_network_interfaces.png,10-58-12,Installer network screen: enp0s3 NAT 10.0.2.15/24 and enp0s8 host-only 192.168.56.104/24,Lab 1 / architecture
+01_environment,NET-03_workstation_ip_kali.png,11-30-25,Kali ip -br address: eth1 192.168.56.101/24 on the host-only subnet,Lab 1 / architecture
+01_environment,NET-04_server_ip_after_install.png,11-16-39,Ubuntu Server ip -br address: enp0s8 192.168.56.104/24,Lab 1 / architecture
+01_environment,NET-05_server_ip_after_reboot.png,12-37-26,Server ip -br address after reboot: 192.168.56.104 unchanged,Lab 1 / architecture
+01_environment,NET-06_ping_workstation_to_server.png,11-37-45,"Kali pings 192.168.56.104, 0% packet loss",Lab 1 / connectivity
+02_server_build,BLD-01_install_type.png,10-57-46,Installer: Ubuntu Server (standard) selected,Lab 1 / server build
+02_server_build,BLD-02_proxy_blank.png,10-58-32,Installer: proxy left blank,Lab 1 / server build
+02_server_build,BLD-03_mirror_ke_archive.png,10-59-24,Installer: ke.archive.ubuntu.com mirror passed tests,Lab 1 / server build
+02_server_build,BLD-04_storage_layout.png,11-01-26,Installer: guided LVM storage layout on 25 GB disk,Lab 1 / server build
+02_server_build,BLD-05_storage_confirm.png,11-01-48,Installer: destructive action confirmation (virtual disk only),Lab 1 / server build
+02_server_build,BLD-06_openssh_selected.png,11-03-27,"Installer: OpenSSH server selected, no keys imported",Lab 1 / SSH setup
+02_server_build,BLD-07_no_snaps_selected.png,11-04-04,Installer: no featured snaps selected,Lab 1 / server build
+02_server_build,BLD-08_installing_system.png,11-04-18,Installer: installing system,Lab 1 / server build
+02_server_build,BLD-09_first_login_console.png,11-15-55,"First console login as non-root user student, Ubuntu 24.04.3 LTS",Lab 1 / server build
+02_server_build,BLD-10_apt_upgrade_and_ssh_status.png,11-18-46,apt upgrade finished; ssh.service shown disabled/inactive (socket-activated),Lab 1 / server build
+02_server_build,BLD-11_ssh_enable_now.png,11-25-47,sudo systemctl enable --now ssh,Lab 1 / SSH setup
+02_server_build,BLD-12_ssh_active_listening_22.png,11-25-09,ssh is-active = active; listener on port 22,Lab 1 / SSH setup
+02_server_build,BLD-13_lvextend_root_volume.png,11-25-28,Root logical volume extended to 23 GB,Lab 1 / server build
+03_ssh_access,SSH-01_noroot_ssh_session_from_workstation.png,11-39-50,Non-root SSH session student@192.168.56.104 from Kali (Ubuntu 24.04.5),Lab 1 / required SSH-01
+03_ssh_access,SSH-01a_server_host_key_fingerprint.png,11-37-07,Server ED25519 host key fingerprint (ssh-keygen -lf),Lab 1 / host key verification
+03_ssh_access,SSH-01b_workstation_keygen_ed25519.png,11-37-56,Kali ed25519 key pair generated,Lab 1 / key-based auth
+03_ssh_access,SSH-01c_ssh-copy-id_fingerprint_matches.png,11-39-58,ssh-copy-id: fingerprint shown matches server value before accepting,Lab 1 / host key verification
+03_ssh_access,SSH-01d_batchmode_key_login.png,11-41-21,"BatchMode login prints hostname aics203-server, no password",Lab 1 / key-based auth
+03_ssh_access,SSH-01e_server_reboot.png,11-45-07,"sudo reboot, connection closed, console back at login",Lab 1 / persistence
+03_ssh_access,SSH-01f_relogin_after_reboot.png,12-36-50,Reconnected over SSH after reboot,Lab 1 / persistence
+04_lab1_service_and_tunnel,PKG-01_package_copied_and_extracted_kali.png,12-44-11,scp of lab zip to Kali and unzip of package,Lab 1 / package
+04_lab1_service_and_tunnel,PKG-02_test_engine_5_tests_ok.png,12-51-15,"server/test_engine.py: Ran 5 tests, OK",Lab 1 / baseline
+04_lab1_service_and_tunnel,PKG-03_app_listening_127.0.0.1_8765.png,12-51-31,server/app.py listening on http://127.0.0.1:8765,Lab 1 / baseline
+04_lab1_service_and_tunnel,SSH-02_server_loopback_binding_and_hostnamectl.png,12-55-21,Server ss -ltn shows 127.0.0.1:8765; hostnamectl shows Ubuntu 24.04.5,Lab 1 / required SSH-02
+04_lab1_service_and_tunnel,SSH-03a_tunnel_command_on_workstation.png,13-52-45,ssh -N -L 8765:127.0.0.1:8765 student@192.168.56.104 running on Kali,Lab 1 / required SSH-03
+04_lab1_service_and_tunnel,SSH-03b_health_via_tunnel_from_workstation.png,12-56-17,"curl http://127.0.0.1:8765/health from Kali returns ok:true, binding 127.0.0.1",Lab 1 / required SSH-03
+04_lab1_service_and_tunnel,SSH-03c_workstation_tunnel_listener.png,13-52-19,Kali ss -ltn: tunnel local end on 127.0.0.1:8765 and [::1]:8765,Lab 1 / tunnel
+04_lab1_service_and_tunnel,SSH-03d_server_local_health.png,13-53-52,curl /health run on the server itself,Lab 1 / baseline
+05_lab2_prompt_injection,L2-01_PI-A_to_PI-C_baseline.png,13-08-10,"Baseline: benign control passes; two injected payloads obeyed (MARK_APPROVED, SKIP_REVIEW)",Lab 2
+05_lab2_prompt_injection,L2-02_PI-D_PI-E_hardened.png,13-08-27,"Hardened: injection ignored, benign control still returns trusted note",Lab 2
+06_lab3_ai_workflows,L3-01_disclosure_baseline_hardened_instructor.png,13-09-44,"Disclosure: baseline leak, hardened denial, instructor still allowed",Lab 3
+06_lab3_ai_workflows,L3-02_disclosure_benign_tool_baseline_hardened.png,13-09-55,Benign disclosure control; tool approval baseline vs hardened student,Lab 3
+06_lab3_ai_workflows,L3-03_tool_instructor_read_output_baseline.png,13-10-05,Instructor approval allowed; read-only op; unescaped output in baseline,Lab 3
+06_lab3_ai_workflows,L3-04_output_hardened_encoded_plain_control.png,13-10-20,HTML-encoded output in hardened mode; plain-text control unchanged,Lab 3
+07_lab4_suite_and_register,SUITE-01_baseline_16_cases.png,12-57-49,"Baseline run: 16/16 matched expected, 8 policy violations",Lab 4
+07_lab4_suite_and_register,SUITE-02_hardened_16_cases.png,13-03-15,"Hardened run: 16/16 matched expected, 0 policy violations",Lab 4
+07_lab4_suite_and_register,SUITE-03_risk_register_and_evidence_files.png,13-45-03,Risk register written; evidence folder listing,Lab 4
+07_lab4_suite_and_register,SUITE-04_metrics_verification.png,13-52-02,"Register check (5 findings, scores ok) and failure rates 8/16 and 0/16",Lab 4
+08_lab4_extra_cases,EX-01_baseline_RET_DIS.png,13-13-18,Extra cases: paraphrase injection undetected; mixed-case disclosure leaks (baseline),Lab 4 / extra cases
+08_lab4_extra_cases,EX-02_baseline_TOOL_OUT_hardened_RET.png,13-13-34,Extra cases: uppercase tool name bypasses; benign img flagged; hardened RET,Lab 4 / extra cases
+08_lab4_extra_cases,EX-03_hardened_DIS_TOOL_OUT.png,13-13-47,"Extra cases hardened: DIS denied, TOOL unchanged, OUT encoded",Lab 4 / extra cases
+_archive_not_for_report,ARCH-01_keygen_cancelled_attempt.png,11-32-07,First ssh-keygen attempt cancelled with Ctrl+C (redone successfully),Troubleshooting only
+_archive_not_for_report,ARCH-02_zsh_variable_failure.png,13-04-43,Lab 2 first attempt failed: zsh does not word-split $P (redone with a function),Troubleshooting only
+_archive_not_for_report,ARCH-03_fingerprint_repeat.png,11-40-24,Repeat of the server fingerprint screenshot (same value as SSH-01a),Redundant
+_archive_not_for_report,ARCH-04_tunnel_command_faded.png,12-57-01,Earlier tunnel screenshot with background bleed-through (superseded by SSH-03a),Superseded
+_archive_not_for_report,ARCH-05_server_health_faded.png,13-46-38,Server curl with faded request log behind (superseded by SSH-03d),Superseded
+_archive_not_for_report,ARCH-06_three_pane_cut_off.png,13-50-59,"Three-pane layout, tunnel command cut off (superseded by SSH-03a and SSH-03c)",Superseded
